@@ -1,6 +1,7 @@
 
 import { Router } from 'express';
-import { getAllEvent, createEvent, updateEvent, getEventById, patchEvent} from '../controllers/events.controller.js'; 
+import { getAllEvent, createEvent, updateEvent, getEventById, patchEvent} from '../controllers/events.controller.js';
+import { TicketsController} from '../controllers/tickets.controller.js'; 
 import { passportAuth } from '../middlewares/passport.middleware.js';
 import { authorizeRoles, authorizeEventOwnerOrAdmin} from '../middlewares/authorize.middlewares.js';
 
@@ -47,6 +48,8 @@ router.patch( '/:eventId/status', passportAuth(  //actualizarel status a cancell
   authorizeRoles('admin', 'organizer'),
   authorizeEventOwnerOrAdmin, patchEvent
 );
+
+router.post("/:eid/tickets", passportAuth("current"), TicketsController.createTicket); //crear ticket para un evento específico: pueden hacerlo los 3 roles
 
 export default router;
 
