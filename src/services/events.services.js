@@ -1,0 +1,76 @@
+
+import { EventRepository } from '../repositories/events.repository.js';
+
+export class EventService {
+  constructor(eventRepository = new EventRepository()) {
+    this.eventRepository = eventRepository;
+  }
+
+  async getAllEvent(query={}) {
+    const { sort = 'date' } = query;
+    const filter = buildFilter(query);
+    const { page, limit, skip } = buildPagination(query);
+    const data = await this.eventRepository.getAllEvent(filter, { skip, limit, sort: sort });
+    const total = await this.eventRepository.count(filter);
+    const totalPages = Math.ceil(total / limit);
+    const hasPrevPage = page > 1;
+    const hasNextPage = page < totalPages;
+    const prevPage = hasPrevPage ? page - 1 : null;
+    const nextPage = hasNextPage ? page + 1 : null;
+    return {
+      data,
+      total,
+      totalPages,
+      page,
+      limit,
+      sort,
+      hasPrevPage,
+      hasNextPage,
+      prevPage,
+      nextPage
+    };
+  };
+  
+
+  async createEvent(data) {
+    return this.eventRepository.create(data);
+  }
+
+  async getEventById(eventId){
+    const event = await this.eventRepository.getEventById(eventId);
+    return event;
+  }
+  
+  async updateEvent(eventId, data) {
+    return this.eventRepository.update(eventId, data);
+  }
+  
+  async patchEvent (id, status) {
+    return await this.eventRepository.patch(id, status);
+  };
+}
+
+const buildFilter = ({ status, location, dateFrom, dateTo }) => {
+  const filter = {};
+  if (status) {
+    filter.status = status;
+  }
+  if (location) {
+    filter.location = { $regex: location, $options: 'i' };
+  }
+  if (dateFrom || dateTo) {
+    filter.date = {};
+    if (dateFrom) filter.date.$gte = dateFrom;
+    if (dateTo) filter.date.$lte = dateTo;
+  }
+  return filter;
+};
+
+const buildPagination = ({ page, limit }) => {
+  const pageNumber = parseInt(page);
+  const limitNumber = parseInt(limit);
+  return { page: pageNumber, limit: limitNumber, skip: (pageNumber - 1) * limitNumber };
+};
+
+export const serviceEvent = new EventService();
+
