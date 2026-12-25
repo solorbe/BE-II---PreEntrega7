@@ -8,9 +8,10 @@ export class TicketsDAO {
   static findOne = async (filter) => {
     return await Ticket.findOne(filter);
   };
+  
   static findByUser = async (userId) => {
     return await Ticket.find({ user: userId }).populate(
-      "event",
+      "events",
       "title date location",
     );
   };

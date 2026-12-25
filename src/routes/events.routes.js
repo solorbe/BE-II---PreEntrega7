@@ -49,7 +49,7 @@ router.patch( '/:eventId/status', passportAuth(  //actualizarel status a cancell
   authorizeEventOwnerOrAdmin, patchEvent
 );
 
-router.post("/:eid/tickets", passportAuth("current"), TicketsController.createTicket); //crear ticket para un evento específico: pueden hacerlo los 3 roles
+router.post("/:eid/tickets", passportAuth("current"), TicketsController.create); //crear ticket para un evento específico: pueden hacerlo los 3 roles
 
 export default router;
 

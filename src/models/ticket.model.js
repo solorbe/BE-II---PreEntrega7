@@ -3,14 +3,14 @@ import mongoose from "mongoose";
 const ticketSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    event: {
+    events: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Event",
+      ref: "events",
       required: true,
     },
     status: {
       type: String,
-      enum: ["confirmed", "pendig", "cancelled"],
+      enum: ["confirmed", "pending", "cancelled"],
       required: true,
       default: "confirmed",
     },

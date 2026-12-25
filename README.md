@@ -30,7 +30,7 @@ Podrá gestionar usuarios, categorías, eventos e inscripciones.
 
 ```bash
 git clone
-npm install express dotenv mongoose bcrypt jsonwebtoken cookie-parser passport passport-jwt passport-local
+npm install express dotenv mongoose bcrypt jsonwebtoken cookie-parser passport passport-jwt passport-local npm install nodemailer
 npm install -D vitest supertest mongodb-memory-server 
 completar .env.example .env  
 npm run start:dev 
@@ -387,6 +387,151 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
 - **Respuestas:**
   - `200 OK`
   - `400 Status no válido`
+
+### 12. Crear Ticket
+
+- **Método:** `POST`
+- **Ruta:** `/:eid/tickets`
+- **Descripción:** Crea un nuevo ticket.
+- **Body:**
+  
+  ```json
+  {
+    "status": "confirmed", 
+    "quantity": 3,
+    "createAt": "2027-12-23"  
+  }
+  ```
+
+- **Respuestas:**
+  - `201 Created`
+
+    ```json
+    {
+    "status": "success",
+    "message": "Inscripcion realizada correctamente",
+    "payload": {
+        "user": "6afcdddfb1dfa738560b073c",
+        "event": "6b1e9f34c7bc98ee94add698",
+        "status": "confirmed",
+        "quantity": 3,
+        "reservationCode": "TCK-B370A371-16B2-4D51-A3AC-009D8E50E7B3",
+        "cancellatedAt": null,
+        "_id": "6b2c40adc22888b65d56cc5a",
+        "createdAt": "2026-12-23T21:44:13.738Z",
+        "updatedAt": "2026-12-23T21:44:13.738Z",
+        "__v": 0
+      }
+    }
+    ```
+
+  - `409 Conflict`
+
+    ```json
+    {
+    "status": "error",
+    "message": "Ya tenes una inscripcion activa para este evento"
+    }
+    ```
+
+  - `404 Not Found`
+
+    ```json
+    {
+    "status": "error",
+    "message": "Evento no encontrado"
+    }
+    ```
+
+  - `401 Unauthorized`
+
+    ```json
+    {
+    "status": "error",
+    "message": "No autorizado"
+    }
+    ```
+
+  - `400 Bad request`
+
+    ```json
+    {
+        "status": "error",
+        "message": "El evento no esta disponible para inscripciones"
+    }
+    ```
+
+    ```json
+    {
+    "status": "error",
+    "message": "No hay cupos suficientes disponibles"
+    }
+    ```
+
+  ### 11. Consultar los tickets de un usuario
+
+- **Método:** `GET`
+- **Ruta:** `api/tickets/my-tickets`
+- **Descripción:** Devuelve la información de los realizados por el usuario logueado
+- **Body:** No requiere.
+- **Respuestas:**
+  - `200 OK`
+
+  ```json
+  {
+    "status": "success",
+    "payload": [
+        {
+            "_id": "6b2c3fe852b11cb8c92e5e5c",
+            "user": "6afcdddfb1dfa738560b073c",
+            "event": "6b1e8d65848f66b2979c2744",
+            "status": "confirmed",
+            "quantity": 3,
+            "reservationCode": "TCK-BAC4CC48-590A-4D88-B387-B0F304747D06",
+            "cancellatedAt": null,
+            "createdAt": "2026-12-23T21:40:56.921Z",
+            "updatedAt": "2026-12-23T21:40:56.921Z",
+            "__v": 0
+        },
+        {
+            "_id": "6b2c40adc22888b65d56cc5a",
+            "user": "6afcdddfb1dfa738560b073c",
+            "event": "6b1e9f34c7bc98ee94add698",
+            "status": "confirmed",
+            "quantity": 3,
+            "reservationCode": "TCK-B370A371-16B2-4D51-A3AC-009D8E50E7B3",
+            "cancellatedAt": null,
+            "createdAt": "2026-12-23T21:44:13.738Z",
+            "updatedAt": "2026-12-23T21:44:13.738Z",
+            "__v": 0
+        }
+    ]
+  }
+  ```
+
+  ### 12.  Cancelar ticket propios (user) o cualquier ticket (admin)
+
+- **Método:** `PATCH`
+- **Ruta:** `api/tickets/:tid/cancel`
+- **Descripción:** Cancela un ticket
+- **Body:** No requiere.
+- **Respuestas:**
+  - `200 OK`
+  - `400 Bad request`
+
+    ```json
+    {
+    "status": "error",
+    "message": "El ticket ya esta cancelado"
+    }
+    ```
+
+    ```json
+    {
+    "status": "error",
+    "message": "Id de ticket invalido"
+    }
+    ```
 
 ## Matriz de permisos de acceso según el rol del usuario
 
