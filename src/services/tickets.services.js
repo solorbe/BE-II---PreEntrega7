@@ -13,7 +13,6 @@ const createServiceError = (message, statusCode) => {
 const eventRepository = new EventRepository();
 export class TicketsService {
   static create = async (eventId, body, user) => {
-    console.log ("llega a eventRepository: ", eventId)
     if (!mongoose.isValidObjectId(eventId)) {
       throw createServiceError("Evento no encontrado", 404);
     }
@@ -25,7 +24,6 @@ export class TicketsService {
         400,
       );
     }
-    console.log("ticket.service antes de ir a eventRepository ", eventId)
     const event = await eventRepository.getEventById(eventId);
     if (!event) {
       throw createServiceError("Evento no encontrado", 404);  
@@ -86,7 +84,6 @@ export class TicketsService {
   };
 
   static getMyTickets = async (user) => {
-    //console.log ("Service", user)
     return await TicketRepository.findByUser(user._id.toString());
   };
 
@@ -94,7 +91,7 @@ export class TicketsService {
     if (!mongoose.isValidObjectId(eventId)) {
       throw createServiceError("Id de evento invalido", 400);
     }
-    const event = await eventRepository.findById(eventId);
+    const event = await eventRepository.getEventById(eventId);
     if (!event) {
       throw createServiceError("Evento no encontrado", 404);
     }
@@ -111,6 +108,17 @@ export class TicketsService {
     }
 
     return await TicketRepository.findByEvent(event._id);
+  };
+
+  static getByEventTicket = async (eventId) => {
+    if (!mongoose.isValidObjectId(eventId)) {
+      throw createServiceError("Id de evento invalido", 400);
+    }
+    const event = await eventRepository.getEventById(eventId);
+    if (!event) {
+      throw createServiceError("Evento no encontrado", 404);
+    }
+    return await TicketRepository.findByEventTicket(eventId);
   };
 
   static cancel = async (ticketId, user) => {

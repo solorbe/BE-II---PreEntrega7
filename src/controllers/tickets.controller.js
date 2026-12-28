@@ -38,8 +38,25 @@ export class TicketsController {
   };
 
   static getByEvent = async (req, res) => {
+    console.log("getbyevent ticket.controller: ", req.params.eid)
     try {
       const tickets = await TicketsService.getByEvent(req.params.eid, req.user);
+      res.status(200).json({ status: "success", payload: tickets });
+    } catch (error) {
+      const statusCode = error.statusCode ?? 500;
+      if (statusCode === 500) console.error(error);
+      res.status(statusCode).json({
+        status: "error",
+        message: error.statusCode
+          ? error.message
+          : "Error interno del servidor",
+      });
+    }
+  };
+
+    static getByEventTicket = async (req, res) => {
+    try {
+      const tickets = await TicketsService.getByEventTicket(req.params.eid);
       res.status(200).json({ status: "success", payload: tickets });
     } catch (error) {
       const statusCode = error.statusCode ?? 500;

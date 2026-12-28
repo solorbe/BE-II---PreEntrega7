@@ -41,7 +41,7 @@ router.put( '/:eventId', passportAuth(  //actualizar eventos: pueden hacerlo adm
   authorizeEventOwnerOrAdmin, updateEvent
 );
 
-router.patch( '/:eventId/status', passportAuth(  //actualizarel status a cancelled: pueden hacerlo admin y organizer,  el organizer solo puede actualizar sus propios eventos
+router.patch( '/:eventId/status', passportAuth(  //actualizar el status a cancelled: pueden hacerlo admin y organizer,  el organizer solo puede actualizar sus propios eventos
   'current', {
     session: false
   }),
@@ -50,6 +50,9 @@ router.patch( '/:eventId/status', passportAuth(  //actualizarel status a cancell
 );
 
 router.post("/:eid/tickets", passportAuth("current"), TicketsController.create); //crear ticket para un evento específico: pueden hacerlo los 3 roles
+
+router.get("/:eid/tickets", passportAuth("current"), authorizeRoles('admin', 'organizer'), TicketsController.getByEventTicket);
+
 
 export default router;
 

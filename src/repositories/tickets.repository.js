@@ -21,6 +21,10 @@ export class TicketRepository {
     return await TicketsDAO.findByEvent(eventId);
   };
 
+  static findByEventTicket = async (eventId) => {
+    return await TicketsDAO.findByEventTicket(eventId);
+  };
+
   static countReserved = async (eventId) => {
     return await TicketsDAO.countReserved(eventId);
   };

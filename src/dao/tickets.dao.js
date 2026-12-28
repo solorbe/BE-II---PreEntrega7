@@ -23,6 +23,10 @@ export class TicketsDAO {
     );
   };
 
+    static findByEventTicket = async (eventId) => {
+    return await Ticket.find({ events: eventId })
+  };
+
   static create = async (ticketData) => {
     return await Ticket.create(ticketData);
   };

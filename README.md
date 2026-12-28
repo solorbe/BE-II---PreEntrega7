@@ -518,8 +518,9 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
 - **Respuestas:**
   - `200 OK`
   - `400 Bad request`
+  - `403 forbidden`
 
-    ```json
+    ```json  
     {
     "status": "error",
     "message": "El ticket ya esta cancelado"
@@ -530,6 +531,52 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     {
     "status": "error",
     "message": "Id de ticket invalido"
+    }
+    ```
+
+    ```json
+    {
+    "status": "error",
+    "message": "No tenes permisos para cancelar este ticket"
+    }
+    ```
+  
+  ### 13.  Buscar ticket de un evento
+
+  - **Método:** `GET`
+  - **Ruta:** `/api/events/:eid/tickets`
+  - **Descripción:** Devuelve la información ticket emitidos para un evento
+  - **Body:** No requiere.
+  - **Respuestas:**
+    - `200 OK`
+
+    ```json
+    {
+      {
+        "status": "success",
+        "payload": [
+        {
+            "_id": "6b2b063b00f417ceb8756889",
+            "user": "6b0c7feb41dc05b3e56582ee",
+            "status": "confirmed",
+            "quantity": 2,
+            "reservationCode": "TCK-7854B8F7-3662-4861-ACF2-2E723ECA8664",
+            "cancellatedAt": null,
+            "createdAt": "2026-12-22T23:22:35.975Z",
+            "updatedAt": "2026-12-22T23:22:35.975Z",
+            "__v": 0,
+            "events": "6b1e8d65848f66b2979c2744"
+        },...
+      }
+    }
+    ```
+
+    - `403 Forbidden`
+
+    ```json
+    {
+    "status": "error",
+    "message": "No tenes permisos para ver los tickets de este evento"
     }
     ```
 
