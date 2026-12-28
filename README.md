@@ -468,7 +468,7 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     }
     ```
 
-  ### 11. Consultar los tickets de un usuario
+### 11. Consultar los tickets de un usuario
 
 - **Método:** `GET`
 - **Ruta:** `api/tickets/my-tickets`
@@ -567,6 +567,7 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
             "__v": 0,
             "events": "6b1e8d65848f66b2979c2744"
         },...
+        ]
       }
     }
     ```
@@ -643,13 +644,16 @@ BE II - PreEntrega6/
 │   ├── config/
 │   │   ├── config.js
 │   │   └── database.js
+│   │   └── mailer.config.js
 │   │   └── passport.config.js
 │   ├── controllers/
 │   │   ├── events.controller.js
 │   │   ├── health.controller.js
 │   │   └── sessions.controller.js
+│   │   └── tickets.controller.js 
 │   ├── dao/
 │   │   ├── events.dao.js
+│   │   ├── tickets.dao.js
 │   │   └── users.dao.js
 │   ├── middlewares/
 │   │   ├──auth.middlewares.js
@@ -659,10 +663,12 @@ BE II - PreEntrega6/
 │   ├── models/
 │   │   ├── events.model.js
 │   │   ├── sessions.model.js
+│   │   ├── ticket.model.js
 │   │   └── users.model.js
-│   ├── repositories/
+│   ├── repositories/ 
 │   │   ├── events.repository.js
-│   │   └── sessions.repository.js
+│   │   ├── sessions.repository.js
+│   │   └── tickets.repository.js
 │   ├── routes/
 │   │   ├── events.routes.js
 │   │   ├── health.routes.js
@@ -670,10 +676,13 @@ BE II - PreEntrega6/
 │   │   ├── tickets.routes.js
 │   ├── services/
 │   │   ├── events.services.js
-│   │   └── sessions.services.js
+│   │   ├── mail.services.js
+│   │   ├── sessions.services.js
+│   │   └── tickets.services.js
 │   ├── utils/
 │   │   └── hash.js
 │   │   └── jwt.js
+│   │   └── ticketcode.js
 │   ├── app.js
 │   └── server.js
 ├── tests/
